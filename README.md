@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > This is an **unofficial fixed version** of [Deal Optimizer Mod](https://github.com/xyrilyn/Deal-Optimizer-Mod) by [xyrilyn](https://github.com/xyrilyn) and [zocke1r](https://github.com/zocke1r). All credit for the original mod goes to them.
 >
-> Version 1.4.0 stopped working after game updates: the counteroffer box was empty and the console filled with errors. This fork fixes the `IL2CPP` version for Schedule I 0.4.9. See the [changelog](CHANGELOG.md) for the full list of changes.
+> Version 1.4.0 stopped working after game updates: the counteroffer box was empty and the console filled with errors. This fork fixes the `IL2CPP` and `Mono` versions for Schedule I 0.4.9. See the [changelog](CHANGELOG.md) for the full list of changes.
 >
 > Please report problems with this version [here](../../issues), not to the original authors.
 >
@@ -17,8 +17,8 @@ A MelonLoader mod that optimizes deals for the Steam game [Schedule I](https://s
 > [!IMPORTANT]
 > | Version | Mod version | Game version |
 > | - | - | - |
-> | `IL2CPP` | 1.5.0 | Schedule I 0.4.9 |
-> | `Mono` | 1.4.0 | Older game versions, not updated for 0.4.9 |
+> | `IL2CPP` | 1.5.3 | Schedule I 0.4.9 |
+> | `Mono` | 1.5.3 | Schedule I 0.4.9 (loads in game, not fully tested yet) |
 
 **Features:**
 * Evaluates the current offer and displays its probability of success in the Counteroffer UI
@@ -44,7 +44,7 @@ A MelonLoader mod that optimizes deals for the Steam game [Schedule I](https://s
 2. Install [MelonLoader](https://github.com/LavaGang/MelonLoader) for the game. The `IL2CPP` version of this mod was tested with MelonLoader 0.7.5.
 3. After installing MelonLoader for the game, run the game once for MelonLoader to setup. Exit the game.
 4. Remove older Deal Optimizer files and HighBaller from the `Mods` folder.
-5. Download the [latest release](../../releases/latest) of the `IL2CPP` version and place it in `SteamLibrary\steamapps\common\Schedule I\Mods`.
+5. Download the [latest release](../../releases/latest) for your version of the game and place it in `SteamLibrary\steamapps\common\Schedule I\Mods`.
 6. Run the game through Steam. The mod is enabled automatically and requires no further setup.
 7. To update the mod, follow steps 4 and 5 again. To remove the mod, delete it from your `Mods` folder. Its settings are stored in `UserData\MelonPreferences.cfg`.
 
@@ -60,27 +60,31 @@ A MelonLoader mod that optimizes deals for the Steam game [Schedule I](https://s
 
 | Options | Description | Default |
 | - | - | - |
-| CounterofferUI | Enable the Counteroffer UI | true |
+| CounterofferUIEnabled | Enable the Counteroffer UI | true |
 | PricePerUnitDisplay | Display the price per unit in the Counteroffer UI | true |
 | MaximumDailySpendDisplay | Display the customer's maximum daily spend in the Counteroffer UI | true |
 | CounterofferOptimizationEnabled | Enable optimization for Counteroffers | true |
 | MinimumSuccessProbability | Minimum success % for optimization | 98 |
-| StreetDealOptimizationEnabled | Enable optimization for Street Deals | true |
-| ProductEvaluatorEnabled | Enable Product Evaluator feature | `IL2CPP`: true, `Mono`: false |
+| StreetDealOptimizationEnabled | Set Street Deal prices to the best average payout (price x chance of success) | true |
+| ProductEvaluatorEnabled | Enable Product Evaluator feature | true |
 | PrintCalculationsToConsole | Print calculation steps to the MelonLoader console | false |
 
 ## Building
 
 1. The mod exists in two versions. Select the project folder based on the version of the game you are intending to run:
     - Default: `IL2CPP` (.NET 6.0)
-    - Alternate: `Mono` (.NET Framework 3.5)
+    - Alternate: `Mono` (.NET Standard 2.1)
 2. Run the game once with MelonLoader installed, so the assemblies the project references exist.
-3. Build the project:
-    - `IL2CPP`: run the command below in `src/IL2CPP`, then copy `bin\Release\net6.0\DealOptimizer_IL2CPP.dll` to the `Mods` folder.
+3. Run the matching command in the project folder:
+    - `IL2CPP`, in `src/IL2CPP`:
       ```
       dotnet build DealOptimizer_IL2CPP.csproj -c Release -p:GameDir="C:\path\to\Schedule I"
       ```
-    - `Mono`: update the references and the post build path in the `.csproj` to match your game folder, then run `dotnet build` in `src/Mono`. The `.dll` is copied to the `Mods` folder automatically.
+    - `Mono`, in `src/Mono` (the game has to be on the `alternate` branch):
+      ```
+      dotnet build DealOptimizer_Mono.csproj -c Release -p:GameDir="C:\path\to\Schedule I"
+      ```
+4. Copy the `.dll` from `bin\Release` to the `Mods` folder.
 
 ## License & Credits
 
