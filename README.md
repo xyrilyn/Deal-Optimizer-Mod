@@ -17,8 +17,8 @@ A MelonLoader mod that optimizes deals for the Steam game [Schedule I](https://s
 > [!IMPORTANT]
 > | Version | Mod version | Game version |
 > | - | - | - |
-> | `IL2CPP` | 1.5.3 | Schedule I 0.4.9 |
-> | `Mono` | 1.5.3 | Schedule I 0.4.9 (loads in game, not fully tested yet) |
+> | `IL2CPP` | 1.5.4 | Schedule I 0.4.9 |
+> | `Mono` | 1.5.4 | Schedule I 0.4.9 (loads in game, not fully tested yet) |
 
 **Features:**
 * Evaluates the current offer and displays its probability of success in the Counteroffer UI
@@ -66,6 +66,7 @@ A MelonLoader mod that optimizes deals for the Steam game [Schedule I](https://s
 | CounterofferOptimizationEnabled | Enable optimization for Counteroffers | true |
 | MinimumSuccessProbability | Minimum success % for optimization | 98 |
 | StreetDealOptimizationEnabled | Set Street Deal prices to the best average payout (price x chance of success) | true |
+| StreetDealNeverBelowFairPrice | Never set Street Deal prices below the fair price. If the customer can't afford it, the fair price stays. | false |
 | ProductEvaluatorEnabled | Enable Product Evaluator feature | true |
 | PrintCalculationsToConsole | Print calculation steps to the MelonLoader console | false |
 
